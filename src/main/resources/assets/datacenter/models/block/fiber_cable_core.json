@@ -1,0 +1,69 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "datacenter:block/fiber_cable",
+    "cable": "datacenter:block/fiber_cable"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        7,
+        7
+      ],
+      "to": [
+        9,
+        9,
+        9
+      ],
+      "neoforge_data": {
+        "block_light": 8,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "texture": "#cable",
+          "neoforge_data": {
+            "block_light": 8,
+            "sky_light": 15
+          }
+        },
+        "south": {
+          "texture": "#cable",
+          "neoforge_data": {
+            "block_light": 8,
+            "sky_light": 15
+          }
+        },
+        "east": {
+          "texture": "#cable",
+          "neoforge_data": {
+            "block_light": 8,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "texture": "#cable",
+          "neoforge_data": {
+            "block_light": 8,
+            "sky_light": 15
+          }
+        },
+        "up": {
+          "texture": "#cable",
+          "neoforge_data": {
+            "block_light": 8,
+            "sky_light": 15
+          }
+        },
+        "down": {
+          "texture": "#cable",
+          "neoforge_data": {
+            "block_light": 8,
+            "sky_light": 15
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "datacenter"
+version = "${mod_version}"
+displayName = "Advanced Datacenter"
+authors = "ZetrixPT"
+description = '''
+Advanced Datacenter: build a real datacenter. Bare-metal servers in 42U racks, RAID storage arrays, tape libraries,
+a SAN with LUN mapping, autocrafting on CPU cores, and a GregTech-style production chain down to chip lithography.
+Power it with generators and UPS batteries, cool it with hot/cold aisles, chillers, cooling towers and immersion
+tanks, watch the PUE on the NOC wall, and reach it from any dimension through the cloud.
+'''
+
+[[dependencies.datacenter]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.datacenter]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.datacenter]]
+modId = "jade"
+type = "optional"
+versionRange = "[15.10,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.datacenter]]
+modId = "jei"
+type = "optional"
+versionRange = "[19.21,)"
+ordering = "NONE"
+side = "BOTH"
+
+# the in-game guide (assets/datacenter/guides) opens in GuideME when it is installed; without it the Manual is a book
+[[dependencies.datacenter]]
+modId = "guideme"
+type = "optional"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "CLIENT"

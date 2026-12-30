@@ -1,0 +1,112 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = 'advanced-datacenter'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            // Optional: ./gradlew runClient -PquickPlay=WorldName  opens that singleplayer world directly.
+            if (project.hasProperty('quickPlay')) {
+                programArguments.addAll('--quickPlaySingleplayer', project.property('quickPlay').toString(),
+                        '--width', '1600', '--height', '900')
+            }
+            // Optional: -PquickPlayServer=host:port -Pusername=Name joins a server as another player, in its own
+            // game directory (run/client-Name) so it can run next to runServer (see tools/mptest.sh).
+            if (project.hasProperty('quickPlayServer')) {
+                programArguments.addAll('--quickPlayMultiplayer', project.property('quickPlayServer').toString(),
+                        '--width', '1600', '--height', '900')
+            }
+            if (project.hasProperty('username')) {
+                programArguments.addAll('--username', project.property('username').toString())
+                gameDirectory = project.file("run/client-${project.property('username')}")
+            }
+            // Optional: -PclientDir=<folder> runs the client there, e.g. with a modpack's mods (see ../uptime/preview_quests.sh)
+            if (project.hasProperty('clientDir')) {
+                gameDirectory = file(project.property('clientDir').toString())
+            }
+            // Optional: -Pshowcase enables automatic wiki screenshots (see tools/datapacks/dcshow).
+            if (project.hasProperty('showcase')) {
+                systemProperty 'datacenter.showcase', 'true'
+            }
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            // Optional: -PserverDir=<folder> runs the server there, e.g. to boot a modpack's mods with this mod (see ../uptime)
+            if (project.hasProperty('serverDir')) {
+                gameDirectory = file(project.property('serverDir').toString())
+            }
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'BlameJared (JEI)'
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'mezz.jei' }
+    }
+    maven {
+        name = 'Modrinth (Jade)'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // JEI integration: compiled against the API; the full mod only runs in dev with -Pjei
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    // Jade: the full mod is compiled against (it has no separate API jar); it only runs in dev with -Pjade
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    if (project.hasProperty('jade')) {
+        runtimeOnly "maven.modrinth:jade:${jade_version}"
+    }
+    if (project.hasProperty('jei')) {
+        runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// The mod version in neoforge.mods.toml comes from mod_version in gradle.properties.
+processResources {
+    inputs.property 'mod_version', mod_version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(mod_version: mod_version)
+    }
+}
